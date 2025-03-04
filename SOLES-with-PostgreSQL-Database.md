@@ -42,7 +42,10 @@ Literature databases have various limits for how many citations can be downloade
 
 # Step 3: Importing manual systematic search
 
-Once you have performed manual searches and saved the export files, the next step is to use these results to populate the soles tables. To do this, list all the files for a given source (e.g. all Pubmed export files) and assign to an object. Then, use the `manual_upload()` function to import this into R. Refer to the documentation about this function for the full list of possible source types that can be uploaded. Check that the number of records imported is as expected. If not, you may have to try a different export type or debug within the function to understand why this is happening. Please raise an issue if this happens and you are stuck. If you notice a bug, or want to add an additional source (e.g. another database) to the manual upload functionality, please do so in a new branch and create a pull request. 
+Once you have performed manual searches and saved the export files, the next step is to use these results to populate the soles tables. To do this, list all the files for a given source (e.g. all Pubmed export files) and assign to an object. Then, use the `manual_upload()` function to import this into R. Refer to the documentation about this function for the full list of possible source types that can be uploaded. 
+
+## Troubleshooting
+Check that the number of records imported is as expected. If not, you may have to try a different export type or debug within the function to understand why this is happening. Please raise an issue if this happens and you are stuck. If you notice a bug, or want to add an additional source (e.g. another database) to the manual upload functionality, please do so in a new branch and create a pull request. 
 
 Example code:
 ```{r}
