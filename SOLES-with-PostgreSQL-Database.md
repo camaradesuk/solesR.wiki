@@ -1,6 +1,4 @@
-# Initial SOLES set up (new project)
-
-## Step 1: Initial database setup
+# Step 1: Initial database setup
 
 The first step is creating a database on Amazon Web Services. We have some guidance around how to do this [here](https://camaradesuk.github.io/camarades_cookbook/common-questions.html#creating-soles-databases). Please note that you can usually get a free tier database initially, but this will eventually incur costs. As a rough figure, we typically see SOLES project databases costing between £20-60 a month, depending on the size and amount of processing required. 
 
@@ -23,9 +21,9 @@ If you want to replace existing tables in the database with empty ones to start 
 create_tables(con, overwrite = TRUE)
 ```
 
-## Step 2: Manual systematic search
+# Step 2: Manual systematic search
 
-### Performing manual searches
+## Performing manual searches
 
 The first step toward creating a database for a SOLES project is to apply a predefined search strategy to retrieve potentially relevant citations across various literature databases. This will be a manual, time-consuming and often repetitive task - we suggest putting aside dedicated time to do this. When downloading the results of the first search, it is important to keep in mind the various export formats that are compatible with the SOLES workflow:
 
@@ -36,18 +34,17 @@ The first step toward creating a database for a SOLES project is to apply a pred
 * PsychInfo: CSV (.csv) format
 * Medline: CSV (.csv) format
 
-#### Tips and guidelines for downloading and naming files
+### Tips and guidelines for downloading and naming files
 
 The code that will be used to set up your SOLES project expects a main folder where all search results will be saved e.g. a folder called "manual_search". Within that, each folder should be named after the corresponding database source. For example, all of the following would be valid sub-folder names: pubmed, medline, wos, scopus, ovid, psychinfo, embase.
 
 Literature databases have various limits for how many citations can be downloaded in one file. These could range from 1000 (Web of Science) to 10000 (PubMed), to 20000 (Scopus). This makes having a strategy for retrieving all search results very helpful, so as not to miss downloading any results. Example strategies could be downloading results per year or couple of years depending on limits, sorting A-Z and Z-A within a time range to capture all results, a combination of these, or any systematic strategy that works for you. We strongly recommend keeping notes during this process, to minimize errors. Additionally, you could try naming files consistently based on identifying information e.g. pubmed_2020.txt. If there are multiple export files from the same database and year, they could be distinguished by numbering the searches e.g. pubmed_2020_1.txt, pubmed_2020_2.txt, and so on.
 
-## Step 3: Importing manual systematic search
+# Step 3: Importing manual systematic search
 
 Once you have performed manual searches and saved the export files, the next step is to use these results to populate the soles tables. To do this, list all the files for a given source (e.g. all Pubmed export files) and assign to an object. Then, use the `manual_upload()` function to import this into R. Refer to the documentation about this function for the full list of possible source types that can be uploaded. Check that the number of records imported is as expected. If not, you may have to try a different export type or debug within the function to understand why this is happening. Please raise an issue if this happens and you are stuck. If you notice a bug, or want to add an additional source (e.g. another database) to the manual upload functionality, please do so in a new branch and create a pull request. 
 
 Example code:
-
 ```{r}
 # load soles package
 library(soles)
@@ -62,7 +59,7 @@ wos_df    <- manual_upload(wos_files  , source = "wos")
 pubmed_df <- manual_upload(pubmed_files , source = "pubmed")
 embase_df <- manual_upload(embase_files , source = "embase")
 ```
-### Step 4: Deduplicate manual search
+# Step 4: Deduplicate manual search
 Combine searches into one dataframe and use the `dedup_first_search()` function to remove duplicates automatically. 
 Ideally, you should also review studies identified for manual deduplication but this function currently picks up too many studies to manually go through - improvements are in progress! (watch this space). Please note that this function makes use of the [ASySD R package](https://github.com/camaradesuk/ASySD).
 
@@ -73,11 +70,14 @@ result <- dedup_first_search(combined)
 unique <- result$unique
 ```
 
-### Step 5: Write citation data to PostgreSQL tables
+# Step 5: Write citation data to PostgreSQL tables
 
 To kick start a SOLES project, we need a dataframe of all the unique citations (from result$unique above) and a dataframe of all citations retrieved in the search (combined dataframe with all the manual searches prior to deduplication). This is so we can keep track of all citations that have came into the pipeline at any point. 
 
-During the import and deduplication process, these dataframes are largely formatted for you. Before we write this data to the database, make sure you have a unique citations dataframe with the following column names: 
+During the import and deduplication process, these dataframes are largely formatted for you. 
+
+## Unique citations table
+Before we write this data to the database, make sure you have a unique citations dataframe with the following column names: 
 
 | Column name | Description |
 |------------------|------------|
@@ -105,6 +105,7 @@ During the import and deduplication process, these dataframes are largely format
 
 If any columns are not present, create them and make them blank. 
 
+## Combined citations table
 Next, create a smaller version of the combined citations dataframe, using the columns below: 
 
 | Column name | Description |
@@ -112,6 +113,7 @@ Next, create a smaller version of the combined citations dataframe, using the co
 | uid    | Unique identifier. |
 | label  | Date the article was retrieved in DDMMYY format (e.g., 120223 = 12th February 2023). |
 
+## Writing to the database
 Then, connect to the database and write these data to the tables. 
 
 Example code: 
