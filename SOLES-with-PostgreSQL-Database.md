@@ -34,7 +34,7 @@ The first step toward creating a database for a SOLES project is to apply a pred
 * PsychInfo: CSV (.csv) format
 * Medline: CSV (.csv) format
 
-### Tips and guidelines for downloading and naming files
+## Tips and guidelines for downloading and naming files
 
 The code that will be used to set up your SOLES project expects a main folder where all search results will be saved e.g. a folder called "manual_search". Within that, each folder should be named after the corresponding database source. For example, all of the following would be valid sub-folder names: pubmed, medline, wos, scopus, ovid, psychinfo, embase.
 
