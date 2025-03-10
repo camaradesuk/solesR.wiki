@@ -1,4 +1,6 @@
 # Perform the searches
+We have functions to retrieve articles from PubMed, Scopus, and Web of Science. This may depend on your institutional access. For institutions with access to the Web of Science Lite API, you may not be able to retrieve abstracts from Web of Science (but will be able to retrieve other useful metadata). To use Scopus, make sure you have obtained a Scopus API key from https://dev.elsevier.com/documentation/SCOPUSSearchAPI.wadl and enter it is an argument in the function.  
+
 Use `scopus_search()`,  `wos_search()`, and `pubmed_search()` to retrieve recent citations from different databases. The key arguments are shown below:
 - `query`: Query to search for.
 - `api_key`: api key [relevant to `scopus_search()` only]
